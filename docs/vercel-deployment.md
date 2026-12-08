@@ -22,6 +22,7 @@ Vercel → Project Settings → Environment Variables içinde ekle. Sırları Gi
 | `ANTHROPIC_API_KEY` | Claude seçilirse gerekli |
 | `CLAUDE_MODEL` | Hesabında erişilebilir tam model kimliği; kodda model sabitlenmez |
 | `GEMINI_API_KEY` / `GEMINI_MODEL` | Gemini seçilirse gerekli |
+| `GEMINI_FALLBACK_MODEL` | İsteğe bağlı. Gemini 500/503 (aşırı yoğun) dönerse tek tekrar bu modelle yapılır; boşsa aynı model |
 | `AI_DAILY_JOB_LIMIT` | Varsayılan 10, İstanbul takvim gününde üretim denemesi sınırı |
 | `APP_URL` | İsteğe bağlı kanonik origin; yerelde ve preview ortamlarında boş bırak |
 
@@ -107,6 +108,6 @@ Kaynaklar: [Vercel Vite](https://vercel.com/docs/frameworks/frontend/vite), [Fun
 
 ## Sağlayıcı tercihi — Gemini
 
-Varsayılan sağlayıcı Gemini olarak değiştirildi. Kullanıcının tercihiyle `GEMINI_API_KEY` ve `GEMINI_MODEL` henüz eklenmedi; gerçek üretim bu iki sunucu ayarını bekliyor. Claude adaptörü korunur: ileride `AI_PROVIDER=claude`, `ANTHROPIC_API_KEY` ve `CLAUDE_MODEL` ayarlarıyla etkinleştirilebilir. Ayarlar değişince Vercel production yeniden deploy edilmeli. Otomatik sağlayıcı değişimi veya ücretli tekrar deneme yoktur.
+Varsayılan sağlayıcı Gemini olarak değiştirildi. Kullanıcının tercihiyle `GEMINI_API_KEY` ve `GEMINI_MODEL` henüz eklenmedi; gerçek üretim bu iki sunucu ayarını bekliyor. Claude adaptörü korunur: ileride `AI_PROVIDER=claude`, `ANTHROPIC_API_KEY` ve `CLAUDE_MODEL` ayarlarıyla etkinleştirilebilir. Ayarlar değişince Vercel production yeniden deploy edilmeli. Otomatik sağlayıcı değişimi veya ücretli tekrar deneme yoktur. Tek istisna: Gemini 500/503 (model aşırı yoğun, çıktı üretilmedi) döndüğünde 2 sn sonra bir kez, varsa `GEMINI_FALLBACK_MODEL` ile tekrar denenir.
 
 Gemini varsayılanı production ortamına aktarıldı; `dpl_iY6bjEvDDGH5kFsKFmASjVHU7kRM` READY, adres https://politicai-cyan.vercel.app. Sunucu/frontend TypeScript ve production build başarılı. Canlı model çağrısı yapılmadı. HawkScan runtime ve anahtarı yok: DAST gerçekleştirilemedi.

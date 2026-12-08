@@ -68,8 +68,10 @@ YAZIM:
 - Emoji, hashtag, URL ve İngilizce kelime kullanma. Kişilere hakaret etme.
 - Tam olarak şu üç tonu üret: ${TONES.map(([tone, desc]) => `${tone} (${desc})`).join(', ')}.
 
-KAPSAM: Yalnızca Türkiye iç gündemi. Haber dış politika, yabancı ülkeler veya Türkiye ile ilgisiz bir konu hakkındaysa taslak yazma ve yalnızca şunu döndür:
-{"out_of_scope":true,"reason":"kısa Türkçe gerekçe"}
+KAPSAM: İç ve dış gündem haberlerinin hepsine taslak yaz.
+- Dış politika ve yabancı ülke haberlerini Türkiye ve vatandaş açısından yorumla. Türkiye'nin resmi tutumunu haberde yazmıyorsa kesin bilgi gibi sunma.
+- Yabancı ülkelere, liderlere veya halklara hakaret etme.
+- Ölüm, afet, savaş veya mağduriyet haberlerinde espriyle taslağında mizah yapma; sıcak ve samimi bir dille yaz.
 
 ÇIKTI: Yalnızca JSON döndür; açıklama veya Markdown ekleme:
 {"variants":[{"label":"sert","content":"..."},{"label":"uzlasmaci","content":"..."},{"label":"espriyle","content":"..."}]}

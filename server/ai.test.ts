@@ -1,6 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { claudeResult, geminiResult, parseVariants } from './ai.js'
+import { claudeResult, generateVariants, geminiResult, parseVariants } from './ai.js'
+import { buildPrompt } from './prompt.js'
+import type { NewsItem, Persona } from '../src/types/index.js'
 import { HttpError } from './core.js'
 
 const variantsJson = JSON.stringify({ variants: [
@@ -17,9 +19,6 @@ test('parseVariants accepts three distinct tones, also inside a code fence', () 
 })
 test('parseVariants maps JSON null to a format error, not a TypeError', () => {
   rejects(() => parseVariants('null'), 502, /biçimi geçersiz/)
-})
-test('parseVariants reports out-of-scope news as 409', () => {
-  rejects(() => parseVariants('{"out_of_scope":true,"reason":"dış politika"}'), 409, /kapsamı dışında/)
 })
 
 const usage = { input_tokens: 2500, output_tokens: 900 } as never
@@ -43,4 +42,43 @@ test('geminiResult reports MAX_TOKENS truncation and safety blocks', () => {
   rejects(() => geminiResult({ candidates: [{ finishReason: 'MAX_TOKENS', ...parts }] }), 502, /kesildi/)
   rejects(() => geminiResult({ candidates: [{ finishReason: 'SAFETY' }] }), 502, /reddetti/)
   rejects(() => geminiResult({ promptFeedback: { blockReason: 'OTHER' } }), 502, /reddetti/)
+})
+
+const persona = { identity: 'Belediye başkanı', ideology: 'liberal', voice_examples: [], themes: [], banned_topics: [], max_chars: 280 } as unknown as Persona
+const news = { title: 'Gazze için yardım çağrısı', description: 'Kış koşulları ağırlaşıyor.', source_name: 'Test', published_at: null } as unknown as NewsItem
+
+test('the prompt accepts foreign news instead of returning out_of_scope', () => {
+  const prompt = buildPrompt(persona, news)
+  assert.doesNotMatch(prompt, /out_of_scope|Yalnızca Türkiye iç gündemi/)
+  assert.match(prompt, /dış gündem/i)
+})
+
+// Gemini answers 500/503 when the model is overloaded; no output is produced or billed, so one retry is safe.
+const geminiOk = { candidates: [{ finishReason: 'STOP', content: { parts: [{ text: variantsJson }] } }] }
+function stubFetch(statuses: number[]) {
+  const urls: string[] = []
+  globalThis.fetch = (async (url: string) => {
+    urls.push(url)
+    const status = statuses[urls.length - 1]
+    return new Response(status === 200 ? JSON.stringify(geminiOk) : '{}', { status })
+  }) as typeof fetch
+  return urls
+}
+const gemini = { provider: 'gemini', model: 'main-model', key: 'test-key', fallbackModel: 'backup-model' }
+
+test('Gemini 503 is retried once, on the fallback model', async () => {
+  const urls = stubFetch([503, 200])
+  const result = await generateVariants(persona, news, gemini)
+  assert.equal(result.variants.length, 3)
+  assert.deepEqual(urls.map(u => u.match(/models\/([^:]+)/)?.[1]), ['main-model', 'backup-model'])
+})
+test('Gemini stops after one retry and reports the overload', async () => {
+  const urls = stubFetch([503, 503, 200])
+  await assert.rejects(generateVariants(persona, news, gemini), (e: unknown) => e instanceof HttpError && /yoğun/.test(e.message))
+  assert.equal(urls.length, 2)
+})
+test('Gemini quota errors are not retried', async () => {
+  const urls = stubFetch([429, 200])
+  await assert.rejects(generateVariants(persona, news, gemini), (e: unknown) => e instanceof HttpError && /kota/.test(e.message))
+  assert.equal(urls.length, 1)
 })
