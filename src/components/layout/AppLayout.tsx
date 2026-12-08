@@ -45,7 +45,7 @@ function Shell() {
           <Link
             className="pa-brand-link"
             to="/"
-            aria-label="PoliticAI günlük özet"
+            aria-label="Gündemde günlük özet"
           >
             <Brand />
           </Link>
@@ -115,7 +115,7 @@ function Shell() {
             <Outlet />
           </div>
           <footer className="pa-footer">
-            <span>PoliticAI / İletişim çalışma alanı</span>
+            <span>Gündemde / İletişim çalışma alanı</span>
             <Link to="/settings/persona">İletişim profilini düzenle</Link>
             <span>Her içerik senin onayınla.</span>
           </footer>

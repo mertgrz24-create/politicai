@@ -45,7 +45,7 @@ export default function LoginPage() {
             İletişimini tek bir çalışma alanından yönet.
           </p>
         </div>
-        <span className="pa-small">PoliticAI · İletişim çalışma alanı</span>
+        <span className="pa-small">Gündemde · İletişim çalışma alanı</span>
       </div>
       <main className="pa-login-form">
         <form onSubmit={handleSubmit}>

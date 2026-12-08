@@ -1,3 +1,11 @@
+# 8 Aralık 2026 — Ad değişikliği: Gündemde ve yeni tanıtım videosu
+
+- Ürün adı PoliticAI → **Gündemde** (slogan "Hep gündemde."). Renk, simge, tipografi ve arayüz aynı. Uygulamada başlık, favicon, marka alanı, giriş ekranı ve alt bilgi güncellendi; repo, Vercel projesi, canlı adres ve `politicai_token` anahtarı bilerek değişmedi.
+- Marka dokümanları v2: `.agents/brand.md`, `.agents/product-marketing.md` (duygusal tetik: gündemden geri kalma kaygısı; hedefleme ve doğrulanmamış sayı yok). Logolar `build-logo.mjs` ile yeniden üretildi.
+- Tanıtım videosu baştan yazıldı (`marketing/video/`, 31 sn): gerilim bölümü kinetik-keskin (Hook, Behind, Others, Beat), rahatlama bölümü sakin (Reveal, Speed, Approve, Contrast, End). Eski "Her yorum bir risk" sahnesi kaldırıldı.
+
+---
+
 # 8 Aralık 2026 — Backend gözden geçirme, marka kimliği ve tanıtım videosu
 
 - Claude çağrısı resmi `@anthropic-ai/sdk` ile: `max_tokens` 16 000 (düşünme payı dahil), `effort: medium`, otomatik ücretli tekrar yok (`maxRetries: 0`). Kesilen (`max_tokens`) ve reddedilen (`refusal`) yanıtlar ve Gemini `MAX_TOKENS`/güvenlik engeli açık hata verir; taslak kaydedilmez.

@@ -1,11 +1,14 @@
-# PoliticAI — Marka Kimliği
+# Gündemde — Marka Kimliği
 
-**Sürüm:** v1 · 2026-12-08 · Konumlandırma ve ses için: `.agents/product-marketing.md`
+**Sürüm:** v2 · 2026-12-08 (ad PoliticAI'dan Gündemde'ye değişti; renk, simge ve arayüz aynı) · Konumlandırma ve ses için: `.agents/product-marketing.md`
 
 ## Marka fikri
-**"Son söz sizde."** Yapay zekâ taslağı yazar, karar insanda kalır. Görsel dil bir gazete editör masasından gelir: kâğıt zemin, mürekkep metin, kiremit rengi düzeltme kalemi.
+**"Hep gündemde."** Gündem dakikalar içinde değişir; geç kalan yorum görünmez olur. Gündemde, haber düştüğü an üç taslak hazırlar; editör düzenler ve onaylar, son söz onda kalır. Görsel dil bir gazete editör masasından gelir: kâğıt zemin, mürekkep metin, kiremit rengi düzeltme kalemi.
 
-- **Slogan:** Haberden taslağa. Son söz sizde.
+- **Ad:** Gündemde (her zaman bu yazımla; "GÜNDEMDE" veya "gündemde" değil). Siyasete özel bir ad değil: gündemi takip eden her iletişim ekibine hitap eder.
+- **Slogan:** Hep gündemde.
+- **Destek cümlesi:** Haber düştüğü an, üç taslak hazır. Son söz sizde.
+- **Duygusal tetik:** Geri kalma kaygısı (kayıp kaçınması). Rakip, kişi veya parti hedeflenmez; doğrulanmamış sayı ve "herkes kullanıyor" iddiası kullanılmaz.
 - **Tek cümle:** Haberi okur, sizin dilinizle üç taslak yazar; siz düzenler ve onaylarsınız.
 - **Tarafsızlık kuralı:** Ürün her siyasi görüşten müşteriye hizmet eder. Parti renkleri ana renk olarak kullanılmaz; bayrak, ay-yıldız, harita, kürsü, gerçek siyasetçi görseli kullanılmaz. Örnek içerik kurgusal ve kişisiz olur.
 
@@ -20,7 +23,7 @@ Dosyalar: `marketing/brand/` (yazı fonttan vektöre çevrilmiş; font gerekmez)
 | `logo-mark-ink.svg` | Tek renk (mürekkep) simge |
 | `wordmark.svg` | Yalnızca yazı |
 
-**Simge:** Kiremit kart üzerinde üç taslak satırı; sonuncusu onay tikiyle biter. Üç ton → bir onay.
+**Simge:** Kiremit kart üzerinde üç taslak satırı; sonuncusu onay tikiyle biter. Üç ton → bir onay. Uygulama içi kısa simge: "g."
 **Boşluk:** Logonun çevresinde simge yüksekliğinin en az ¼'ü kadar boşluk. **En küçük boyut:** simge 16 px, yatay logo 96 px genişlik.
 **Yapma:** Simgeyi döndürme, eğme, gölge/degrade ekleme, kartın rengini parti renklerine çevirme, yazıyı başka fontla yeniden yazma.
 
@@ -47,10 +50,12 @@ Değerler uygulamanın `src/styles/application.css` token'larıyla aynıdır. Ko
 - Video ölçüsü (1920 px genişlik): ana başlık ≥ 150 px, destek metni ≥ 78 px; güvenli alan yanlardan 140 px, üst/alttan 100 px.
 
 ## Ses (özet)
-Ölçülü · Editoryal · Tarafsız · Güven veren. Abartı, süperlatif, korku dili yok. "Otomatik paylaşım", "bot", "seçmen hedefleme" yok. Ayrıntı: product-marketing.md → Brand Voice.
+Hızlı · Editoryal · Tarafsız · Güven veren. Aciliyet var, korku tellallığı yok: "gündem beklemez" denir, "her şeyi kaybedersiniz" denmez. Süperlatif yok. "Otomatik paylaşım", "bot", "seçmen hedefleme" yok. Ayrıntı: product-marketing.md → Brand Voice.
 
 ## Hareket dili (motion-art-direction)
-Konum: **sakin-keskin** (premium tech / fintech), kişilik **Corporate**. Siyasi ve ciddi içerik: zıplama ve taşma (overshoot) yok.
+Konum: **sakin-keskin** (premium tech / fintech), kişilik **Corporate**. Ciddi içerik: zıplama ve taşma (overshoot) yok.
+
+**Tanıtım videosunda iki hız:** Gerilim bölümü (geri kalma) **kinetik-keskin**: 0.2 s girişler, sert kesmeler, hızlanan sayaç, kademe 2 kare; renk yalnız mürekkep ve kızıl. Çözüm bölümü bu tablodaki sakin dile döner. Geçiş anı tek bir duraksama (≥0.5 s boş zemin) ile yapılır: gerilim → rahatlama.
 
 | Özellik | Seçim |
 |---|---|

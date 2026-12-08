@@ -1,12 +1,13 @@
 # Product Marketing Context
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-08
 
 > Kod tabanından otomatik taslak (product-marketing skill, seçenek 1). `[Doğrula]` ile işaretli satırlar varsayımdır; gerçek müşteri görüşmesi veya karar olmadan yazıldı. Müşteri dili bölümü henüz gerçek alıntı içermiyor.
 
 ## Product Overview
-**One-liner:** Haberi okur, siyasetçinin kendi diliyle üç tweet taslağı yazar; editör düzenler ve onaylar.
+**Name:** Gündemde (eski çalışma adı PoliticAI; ekip siyasete özel bir ad istemedi)
+**One-liner:** Haber düştüğü an, iletişim profilinizin diliyle üç taslak yazar; editör düzenler ve onaylar.
 **What it does:** Güncel Türkiye haberlerini RSS kaynaklarından toplar. Seçilen haber için iletişim profiline (kimlik, bakış açısı, hitap, temalar, üslup örnekleri) uygun üç taslak üretir: sert, uzlaşmacı, espriyle. Her taslak otomatik moderasyondan geçer (yasaklı kelime/konu, küfür, karakter sınırı, URL, hashtag, emoji); editör kaynağı açıp düzenler, onaylar ya da reddeder. Her işlem denetim kaydına yazılır.
 **Product category:** Siyasi iletişim için yapay zekâ destekli içerik masası (sosyal medya içerik asistanı).
 **Product type:** Web uygulaması (SaaS; bugün tek müşteri / tek hesap).
@@ -39,7 +40,7 @@
 - Ajans yazarı pahalı ve ses yazardan yazara değişir
 - Otomatik paylaşım araçları siyasi içerikte kabul edilemez risk taşır
 **What it costs them:** Yazar saatleri, geç kalan yorumlar, kriz anında yanlış kelime.
-**Emotional tension:** "Yanlış bir tweet her şeyi bozar" korkusu.
+**Emotional tension:** Gündemin gerisinde kalma kaygısı: başkaları yorum yapmışken hâlâ ilk cümleyi yazıyor olmak. İkincil: "Yanlış bir tweet her şeyi bozar" korkusu.
 
 ## Competitive Landscape
 **Direct:** Türkiye'de siyasete özel, onay akışlı bir yapay zekâ tweet aracı tespit edilmedi [Doğrula — rakip araştırması yapılmadı].
@@ -87,18 +88,18 @@
 ## Brand Voice
 | Attribute | Means | Doesn't mean | Example line |
 |-----------|-------|--------------|--------------|
-| Ölçülü | Kısa, kesin cümleler; abartı yok | Soğuk veya bürokratik | "Hiçbir taslak onaysız yayına çıkmaz." |
+| Hızlı | Kısa, kesin cümleler; aciliyet hissi | Panik, korku tellallığı, abartı | "Gündem beklemez." |
 | Editoryal | Gazete masası dili: kaynak, taslak, onay | Gazete manşeti gibi bağırmak | "Haberi seç, üç taslağı karşılaştır, onayla." |
 | Tarafsız | Her siyasi görüşten müşteriye hizmet eden dil | Renksiz; görüşü olmayan ürün | "Sizin sesiniz, sizin kararınız." |
 | Güven veren | Risk ve sınırları açıkça söyler | Korku satmak | "Haberde olmayan iddia yazılmaz." |
 
 **Tone by context:**
 - Support: önce yanıt, sonra adım; hata bizdeyse ilk cümlede söyle
-- Launch: somut yetenek + bir sayı; süperlatif yok
+- Launch: somut yetenek + bir sayı; süperlatif yok. Tanıtımda ana tetik geri kalma kaygısı; doğrulanmamış rakam veya "rakipleriniz kullanıyor" iddiası yok
 - Errors: ne oldu + ne yapmalı (uygulamadaki hata mesajları bu kalıpta)
 - Sales: danışmandan danışmana, kısa, tek istek
 - Social: hâlâ ölçülü; parti, kişi, slogan yok
-**Terms we own:** Editör masası, iletişim profili, son söz sizde
+**Terms we own:** Hep gündemde, editör masası, iletişim profili, son söz sizde
 **Never use (and why):** "Seçmen hedefleme" (ürün bunu yapmaz ve yapmamalı); parti adları ve renkleri (tarafsızlık); "otomatik yayın" (insan onayı ilkesi)
 
 ## Proof Points
@@ -119,8 +120,10 @@
 *Decisions and tested lessons. Newest first. Keep it to about 20 active entries.*
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
+| 2026-12-08 | Ad Gündemde oldu; tanıtım mesajı "geri kalma" kaygısı üzerine kuruldu | Ekip brifingi | Marka, video, uygulama | active |
 | 2026-12-08 | Varsayılan model adayı Sonnet 5.5; insan düzenlemesi ve kaynak bağlantısı Opus farkını telafi ediyor | Kullanıcı kararı; düzenleme oranı ölçülecek | Fiyatlandırma, ürün | watch |
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v2 (2026-12-08) — Ad Gündemde; duygusal tetik ve ses "geri kalma"ya göre güncellendi (ekip brifingi).
 - v1 (2026-12-08) — Initial context, kod tabanından taslak.

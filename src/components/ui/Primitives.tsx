@@ -7,10 +7,10 @@ export function Brand() {
   return (
     <span className="pa-brand">
       <span className="pa-brand-mark">
-        p<span>.</span>
+        g<span>.</span>
       </span>
       <span>
-        PoliticAI<small>İletişim çalışma alanı</small>
+        Gündemde<small>İletişim çalışma alanı</small>
       </span>
     </span>
   )

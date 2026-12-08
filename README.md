@@ -1,4 +1,6 @@
-# PoliticAI
+# Gündemde
+
+_Eski çalışma adı: PoliticAI (repo, Vercel projesi ve canlı adres bu adla kalır)._
 
 Haberleri incelemek, iletişim profiline uygun üç taslağı karşılaştırmak ve insan onayına hazırlamak için web uygulaması.
 
