@@ -6,6 +6,7 @@ dist
 .agents
 .codex
 archive
+marketing
 docs
 scripts
 supabase

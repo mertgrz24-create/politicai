@@ -1,3 +1,16 @@
+# 8 Aralık 2026 — Backend gözden geçirme, marka kimliği ve tanıtım videosu
+
+- Claude çağrısı resmi `@anthropic-ai/sdk` ile: `max_tokens` 16 000 (düşünme payı dahil), `effort: medium`, otomatik ücretli tekrar yok (`maxRetries: 0`). Kesilen (`max_tokens`) ve reddedilen (`refusal`) yanıtlar ve Gemini `MAX_TOKENS`/güvenlik engeli açık hata verir; taslak kaydedilmez.
+- `parseVariants` JSON `null` için 502 döner (önceden TypeError).
+- Oturum çerezi şifre özetine bağlandı (`pv`): `AUTH_PASSWORD_HASH` değişince açık oturumlar kapanır. Dağıtımdan sonra mevcut oturumlar bir kez çıkış yapar.
+- Cron, haber toplama hata verse de süresi dolan rate-limit kayıtlarını temizler.
+- `npm test` eklendi (node:test, 10 test; DB/AI anahtarı gerekmez). Typecheck ve build geçti.
+- Açık kalanlar: model seçimi (Sonnet 5.5 adayı) kullanıcı kararını bekliyor; react-router 7.18.4 için 2 high npm audit bildirimi; moderasyon bayrakları onayı engellemiyor; `reference_prompt` prompt'a girmiyor.
+- Marka: `.agents/product-marketing.md` (konumlandırma, ses), `.agents/brand.md` (logo, renk, tipografi, hareket dili), logolar `marketing/brand/`.
+- Tanıtım videosu: Remotion projesi `marketing/video/` (1920×1080, 30 fps, ~36 sn, seslendirmesiz). `npm run dev` ile Studio, render çıktısı `marketing/video/out/` (git dışı). Örnek haber ve taslaklar kurgusaldır; X yayını iddia edilmez.
+
+---
+
 # 15 Ekim 2026 — Gemini varsayılan sağlayıcı
 
 - Varsayılan AI sağlayıcısı Gemini; Claude adaptörü ayarla yeniden seçilebilir durumda korundu. Production dağıtımı READY, TypeScript/build başarılı. HawkScan runtime/anahtar yok; DAST yapılamadı.
