@@ -33,8 +33,11 @@ Uygulama ve API aynı adreste: http://127.0.0.1:5173. Profilini uygulamadan olu�
 
 ```sh
 npm run typecheck
+npm test
 npm run build
 ```
+
+`npm test` veritabanı veya yapay zekâ anahtarı gerektirmez; sağlayıcı yanıtı ayrıştırma ve oturum doğrulama testlerini çalıştırır. Oturumlar `AUTH_PASSWORD_HASH` değerine bağlıdır: şifre özeti değişince açık oturumların hepsi kapanır.
 
 `npm run dev:ui` yalnızca arayüzü açar; backend sağlamaz. Tasarım prototipleri geliştirme ortamında `/design-preview` altında kalır.
 

@@ -6,6 +6,8 @@ export interface Session { email: string; sub: string; exp: number; client_id: s
 const COOKIE = 'politicai_session'
 const MAX_AGE = 8 * 60 * 60
 const equal = (a: string, b: string) => timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest())
+// Bound into every token: changing AUTH_PASSWORD_HASH ends all existing sessions.
+const passwordVersion = () => createHash('sha256').update(required('AUTH_PASSWORD_HASH')).digest('hex').slice(0, 16)
 function secret() {
   const value = required('JWT_SECRET')
   if (Buffer.byteLength(value) < 32) throw new HttpError(503, 'JWT_SECRET en az 32 bayt olmalı.')
@@ -32,7 +34,7 @@ export async function login(email: unknown, password: unknown, ip: string) {
     throw new HttpError(401, 'E-posta veya şifre hatalı.')
   const exp = Math.floor(Date.now() / 1000) + MAX_AGE
   const user: Session = { email: normalized, sub: normalized, exp, client_id: clientId() }
-  const token = await new SignJWT({ email: user.email, client_id: user.client_id })
+  const token = await new SignJWT({ email: user.email, client_id: user.client_id, pv: passwordVersion() })
     .setProtectedHeader({ alg: 'HS256' }).setSubject(user.sub).setIssuedAt().setExpirationTime(exp)
     .setIssuer('politicai').setAudience('politicai-web').sign(secret())
   return { user, token }
@@ -49,7 +51,7 @@ export async function authenticate(request: Request): Promise<Session> {
   try {
     payload = (await jwtVerify(cookie, key, { algorithms: ['HS256'], issuer: 'politicai', audience: 'politicai-web', requiredClaims: ['sub', 'exp', 'client_id'] })).payload
   } catch { throw new HttpError(401, 'Oturum süresi doldu. Yeniden giriş yap.') }
-  if (payload.client_id !== clientId() || payload.sub !== required('AUTH_EMAIL').toLowerCase())
+  if (payload.client_id !== clientId() || payload.sub !== required('AUTH_EMAIL').toLowerCase() || payload.pv !== passwordVersion())
     throw new HttpError(401, 'Oturum geçersiz. Yeniden giriş yap.')
   return { sub: payload.sub, email: payload.sub, exp: payload.exp!, client_id: clientId() }
 }

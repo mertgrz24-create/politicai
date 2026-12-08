@@ -41,9 +41,9 @@ async function route(request: Request, schedule: Schedule, ip: string) {
     if (secret.length < 32) throw new HttpError(503, 'CRON_SECRET en az 32 karakter olmalı.')
     if (!matches(request.headers.get('authorization') ?? '', `Bearer ${secret}`)) throw new HttpError(401, 'Zamanlayıcı yetkisi gerekli.')
     await expireJobs()
-    const result = await collectNews()
+    // Cleanup runs first so a failed news fetch (502) does not skip it.
     await db()`DELETE FROM app_rate_limits WHERE reset_at < now() - interval '1 day'`
-    return json(result)
+    return json(await collectNews())
   }
   const user = await authenticate(request)
   if (path === '/api/auth/me' && method === 'GET') return json({ user })
