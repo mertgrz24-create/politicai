@@ -1,27 +1,31 @@
 import { Composition, Folder } from 'remotion'
 import './brand/fonts'
-import { PoliticAITanitim } from './PoliticAITanitim'
-import { ApproveStepScene } from './scenes/ApproveStepScene'
-import { CompareStepScene } from './scenes/CompareStepScene'
+import { GundemdeTanitim } from './GundemdeTanitim'
+import { ApproveScene } from './scenes/ApproveScene'
+import { BeatScene } from './scenes/BeatScene'
+import { BehindScene } from './scenes/BehindScene'
+import { ContrastScene } from './scenes/ContrastScene'
 import { EndScene } from './scenes/EndScene'
-import { ProblemScene } from './scenes/ProblemScene'
-import { SelectStepScene } from './scenes/SelectStepScene'
-import { SolutionScene } from './scenes/SolutionScene'
-import { StakesScene } from './scenes/StakesScene'
-import { TrustScene } from './scenes/TrustScene'
+import { HookScene } from './scenes/HookScene'
+import { OthersScene } from './scenes/OthersScene'
+import { RevealScene } from './scenes/RevealScene'
+import { SpeedScene } from './scenes/SpeedScene'
+
+const size = { width: 1920, height: 1080, fps: 30 }
 
 export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Sahneler">
-      <Composition id="Problem" component={ProblemScene} width={1920} height={1080} fps={30} durationInFrames={150} />
-      <Composition id="Stakes" component={StakesScene} width={1920} height={1080} fps={30} durationInFrames={120} />
-      <Composition id="Solution" component={SolutionScene} width={1920} height={1080} fps={30} durationInFrames={150} />
-      <Composition id="Step1Select" component={SelectStepScene} width={1920} height={1080} fps={30} durationInFrames={120} />
-      <Composition id="Step2Compare" component={CompareStepScene} width={1920} height={1080} fps={30} durationInFrames={180} />
-      <Composition id="Step3Approve" component={ApproveStepScene} width={1920} height={1080} fps={30} durationInFrames={150} />
-      <Composition id="Trust" component={TrustScene} width={1920} height={1080} fps={30} durationInFrames={150} />
-      <Composition id="End" component={EndScene} width={1920} height={1080} fps={30} durationInFrames={150} />
+      <Composition id="Hook" component={HookScene} {...size} durationInFrames={75} />
+      <Composition id="Behind" component={BehindScene} {...size} durationInFrames={120} />
+      <Composition id="Others" component={OthersScene} {...size} durationInFrames={105} />
+      <Composition id="Beat" component={BeatScene} {...size} durationInFrames={75} />
+      <Composition id="Reveal" component={RevealScene} {...size} durationInFrames={120} />
+      <Composition id="Speed" component={SpeedScene} {...size} durationInFrames={165} />
+      <Composition id="Approve" component={ApproveScene} {...size} durationInFrames={120} />
+      <Composition id="Contrast" component={ContrastScene} {...size} durationInFrames={90} />
+      <Composition id="End" component={EndScene} {...size} durationInFrames={120} />
     </Folder>
-    <Composition id="PoliticAITanitim" component={PoliticAITanitim} width={1920} height={1080} fps={30} durationInFrames={1086} />
+    <Composition id="GundemdeTanitim" component={GundemdeTanitim} {...size} durationInFrames={930} />
   </>
 )

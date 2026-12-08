@@ -23,7 +23,7 @@ export const Mark: React.FC<MarkProps> = ({ size, lines = [1, 1, 1], check = 1, 
   </svg>
 )
 
-// The outlined "PoliticAI" wordmark; height follows the font size used when it was built.
+// The outlined wordmark (name from logo.json); height follows the font size used when it was built.
 export const Wordmark: React.FC<{ height: number; color?: string }> = ({ height, color = C.ink }) => {
   const { d, width, size, baseline } = logo.wordmark
   const top = baseline - size

@@ -21,6 +21,8 @@ export const SANS = `"${SANS_FAMILY}", Arial, sans-serif`
 
 // Motion language: calm-sharp, no overshoot. 12 frames = 0.4 s base duration at 30 fps.
 export const EASE_IN = Easing.bezier(0.2, 0, 0, 1)
+// Tension section (falling behind): kinetic-sharp, ease-out-expo, 6-frame entrances, 2-frame word stagger.
+export const EASE_SHARP = Easing.bezier(0.16, 1, 0.3, 1)
 export const BASE = 12
 export const STAGGER = 3
 
