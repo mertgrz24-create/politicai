@@ -1,6 +1,7 @@
 import { Composition, Folder } from 'remotion'
 import './brand/fonts'
 import { GundemdeTanitim } from './GundemdeTanitim'
+import { GundemdeDikey, V_DURATION, V_SCENES } from './vertical/GundemdeDikey'
 import { ApproveScene } from './scenes/ApproveScene'
 import { BeatScene } from './scenes/BeatScene'
 import { BehindScene } from './scenes/BehindScene'
@@ -12,6 +13,7 @@ import { RevealScene } from './scenes/RevealScene'
 import { SpeedScene } from './scenes/SpeedScene'
 
 const size = { width: 1920, height: 1080, fps: 30 }
+const vertical = { width: 1080, height: 1920, fps: 30 }
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -26,6 +28,12 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Contrast" component={ContrastScene} {...size} durationInFrames={90} />
       <Composition id="End" component={EndScene} {...size} durationInFrames={120} />
     </Folder>
+    <Folder name="Dikey-sahneler">
+      {V_SCENES.map(({ id, component, duration }) => (
+        <Composition key={id} id={id} component={component} {...vertical} durationInFrames={duration} />
+      ))}
+    </Folder>
     <Composition id="GundemdeTanitim" component={GundemdeTanitim} {...size} durationInFrames={930} />
+    <Composition id="GundemdeDikey" component={GundemdeDikey} {...vertical} durationInFrames={V_DURATION} />
   </>
 )

@@ -10,6 +10,8 @@ export const C = {
   accent: '#9A4F35',
   success: '#596044',
   danger: '#963F34',
+  // Light tint from the app (--pa-tint); the vertical cut's tension ground.
+  tint: '#F0E7DB',
   tone: { sert: '#963F34', uzlasmaci: '#596044', espriyle: '#705719' },
 } as const
 
@@ -23,6 +25,8 @@ export const SANS = `"${SANS_FAMILY}", Arial, sans-serif`
 export const EASE_IN = Easing.bezier(0.2, 0, 0, 1)
 // Tension section (falling behind): kinetic-sharp, ease-out-expo, 6-frame entrances, 2-frame word stagger.
 export const EASE_SHARP = Easing.bezier(0.16, 1, 0.3, 1)
+// Exits: brand exit curve, used when words leave the frame.
+export const EASE_OUT = Easing.bezier(0.4, 0, 1, 1)
 export const BASE = 12
 export const STAGGER = 3
 

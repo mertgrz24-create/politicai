@@ -2,6 +2,7 @@
 
 - Ürün adı PoliticAI → **Gündemde** (slogan "Hep gündemde."). Renk, simge, tipografi ve arayüz aynı. Uygulamada başlık, favicon, marka alanı, giriş ekranı ve alt bilgi güncellendi; repo, Vercel projesi, canlı adres ve `politicai_token` anahtarı bilerek değişmedi.
 - Marka dokümanları v2: `.agents/brand.md`, `.agents/product-marketing.md` (duygusal tetik: gündemden geri kalma kaygısı; hedefleme ve doğrulanmamış sayı yok). Logolar `build-logo.mjs` ile yeniden üretildi.
+- Dikey sosyal medya sürümü eklendi (`marketing/video/src/vertical/`, 1080×1920, açık zemin): vuruş "Gündem seni beklemez." → "Gündemden geri kalma!".
 - Tanıtım videosu baştan yazıldı (`marketing/video/`, 31 sn): gerilim bölümü kinetik-keskin (Hook, Behind, Others, Beat), rahatlama bölümü sakin (Reveal, Speed, Approve, Contrast, End). Eski "Her yorum bir risk" sahnesi kaldırıldı.
 
 ---
