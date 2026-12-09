@@ -1,0 +1,18 @@
+# Snyk (https://snyk.io) policy file for the Remotion promo video (dev tooling, not shipped).
+version: v1.25.1
+ignore:
+  SNYK-JS-OPEN-22112123:
+    - '@remotion/cli > @remotion/studio > open':
+        reason: >-
+          Latest @remotion/studio(-server) 4.0.549 pins open@8.4.2 and loads it with
+          require("open"); open@11 is ESM-only, so forcing it breaks Remotion Studio. The
+          flaw needs the Windows/WSL PowerShell path and an attacker-controlled target;
+          Studio runs locally on macOS and only opens its own localhost URL. Re-check when
+          Remotion moves to open@11.
+        expires: 2027-03-09T00:00:00.000Z
+        created: 2026-12-09T00:00:00.000Z
+    - '@remotion/cli > @remotion/studio-server > open':
+        reason: Same as above (studio-server path).
+        expires: 2027-03-09T00:00:00.000Z
+        created: 2026-12-09T00:00:00.000Z
+patch: {}

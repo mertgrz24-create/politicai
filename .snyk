@@ -1,0 +1,14 @@
+# Snyk (https://snyk.io) policy file. Each ignore names why the issue is not reachable here
+# and expires, so Snyk raises it again for a fresh look.
+version: v1.25.1
+ignore:
+  SNYK-JS-XML2JS-23400633:
+    - 'rss-parser > xml2js':
+        reason: >-
+          No fixed xml2js release exists. The flaw is in Builder escapeCDATA and needs the
+          non-default `cdata: true` option; rss-parser 3.13.0 only builds with
+          {headless, explicitRoot, rootName, renderOpts} (lib/utils.js getContent), and
+          our code never calls xml2js directly. Re-check when xml2js or rss-parser ships a fix.
+        expires: 2027-03-09T00:00:00.000Z
+        created: 2026-12-09T00:00:00.000Z
+patch: {}

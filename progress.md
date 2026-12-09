@@ -1,3 +1,10 @@
+# 9 Aralık 2026 — Snyk bulguları
+
+- `react-router-dom` 7.18.4 → 7.18.5 (Snyk: prototype pollution ve algoritmik DoS; ikisi de yalnız Framework/SSR modunda, uygulama SPA modunda ama düzeltme alındı). `npm audit fix` ile geliştirme bağımlılığı `postcss-selector-parser` güncellendi; `npm audit` 0.
+- Düzeltmesi olmayan iki bulgu gerekçeli ve 2027-03-09'da süresi dolan Snyk istisnası: `xml2js` (kök `.snyk`; yalnız `cdata: true` ile tetiklenir, rss-parser kullanmıyor) ve `open` (`marketing/video/.snyk`; Remotion `require("open")` ile 8.4.2'ye bağlı, açık yalnız Windows/WSL).
+
+---
+
 # 8 Aralık 2026 — Ad değişikliği: Gündemde ve yeni tanıtım videosu
 
 - Ürün adı PoliticAI → **Gündemde** (slogan "Hep gündemde."). Renk, simge, tipografi ve arayüz aynı. Uygulamada başlık, favicon, marka alanı, giriş ekranı ve alt bilgi güncellendi; repo, Vercel projesi, canlı adres ve `politicai_token` anahtarı bilerek değişmedi.
@@ -14,7 +21,7 @@
 - Oturum çerezi şifre özetine bağlandı (`pv`): `AUTH_PASSWORD_HASH` değişince açık oturumlar kapanır. Dağıtımdan sonra mevcut oturumlar bir kez çıkış yapar.
 - Cron, haber toplama hata verse de süresi dolan rate-limit kayıtlarını temizler.
 - `npm test` eklendi (node:test, 10 test; DB/AI anahtarı gerekmez). Typecheck ve build geçti.
-- Açık kalanlar: model seçimi (Sonnet 5.5 adayı) kullanıcı kararını bekliyor; react-router 7.18.4 için 2 high npm audit bildirimi; moderasyon bayrakları onayı engellemiyor; `reference_prompt` prompt'a girmiyor.
+- Açık kalanlar: model seçimi (Sonnet 5.5 adayı) kullanıcı kararını bekliyor; moderasyon bayrakları onayı engellemiyor; `reference_prompt` prompt'a girmiyor.
 - Marka: `.agents/product-marketing.md` (konumlandırma, ses), `.agents/brand.md` (logo, renk, tipografi, hareket dili), logolar `marketing/brand/`.
 - Tanıtım videosu: Remotion projesi `marketing/video/` (1920×1080, 30 fps, ~36 sn, seslendirmesiz). `npm run dev` ile Studio, render çıktısı `marketing/video/out/` (git dışı). Örnek haber ve taslaklar kurgusaldır; X yayını iddia edilmez.
 
